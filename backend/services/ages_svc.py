@@ -10,13 +10,40 @@ from db import audit, connect, now_iso
 def list_items(limit: int = 200) -> list[dict[str, Any]]:
     with connect() as conn:
         rows = conn.execute("SELECT * FROM age_ledger ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
-    return [dict(r) for r in rows]
+    items = [dict(r) for r in rows]
+    # 台账列表是冲正四表面之一：每行带统一拒码（正常时 corr_code=None），
+    # 虚高现行仍原样可见，不把不成立的冲正伪装成已纠正。
+    from services import age_corr
+
+    for r in items:
+        try:
+            vd = age_corr.verdict_for_age(str(r.get("age_no") or ""))
+            r["corr_state"] = vd.get("state")
+            r["corr_code"] = vd.get("code") if vd.get("blocking") else None
+            r["corr_reason"] = vd.get("reason") or ""
+        except Exception:  # 冲正账册异常不得拖垮台账基线列表
+            r["corr_state"] = "UNKNOWN"
+            r["corr_code"] = None
+            r["corr_reason"] = ""
+    return items
 
 
 def get_item(item_id: int) -> dict[str, Any] | None:
     with connect() as conn:
         r = conn.execute("SELECT * FROM age_ledger WHERE id=?", (item_id,)).fetchone()
     return dict(r) if r else None
+
+
+def get_detail(item_id: int) -> dict[str, Any] | None:
+    """台账详情表面：原始行 + 冲正裁决；冲正不成立时由 guard 抛同码拒绝。"""
+    item = get_item(item_id)
+    if not item:
+        return None
+    from services import age_corr
+
+    verdict = age_corr.guard_age(str(item.get("age_no") or ""))
+    item["verdict"] = verdict
+    return item
 
 
 def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
@@ -44,9 +71,20 @@ def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
             "INSERT INTO age_ledger (" + ", ".join(cols) + ") VALUES (" + ph + ")",
             values,
         )
-        conn.commit()
         item_id = int(cur.lastrowid)
-    audit("age_ledger", item_id, "create", "龄期台账写入", actor)
+        # 立台账现行的同时立原日边（同事务）：原日边是日后冲正“回写腿”的落点。
+        edge_no = f"EDGE-{data['age_no']}-{item_id}"
+        conn.execute(
+            "INSERT INTO age_day_edge("
+            "edge_no, age_no, age_ledger_id, seq, days, current_days, correction_no,"
+            " status, note, actor, created_at, updated_at)"
+            " VALUES (?, ?, ?, 1, ?, ?, NULL, '原边', ?, ?, ?, ?)",
+            (edge_no, data["age_no"], item_id, data["days"], data["days"],
+             "台账写入自动立原日边", actor or data.get("actor") or "system",
+             data["created_at"], data["updated_at"]),
+        )
+        conn.commit()
+    audit("age_ledger", item_id, "create", "龄期台账写入（含原日边）", actor)
     item = get_item(item_id)
     if not item:
         raise ValueError("写入后读取失败")

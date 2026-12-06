@@ -33,6 +33,12 @@ def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
     if data.get("status") in (None, ""):
         raise ValueError("status不能为空")
 
+    # 直接以“已签发”建报告也必须过冲正门闩，不能绕过签发动作制造假绿
+    if data.get("status") == "已签发":
+        from services import age_corr
+
+        age_corr.guard_age(str(data.get("age_no") or ""))
+
     data["created_at"] = now_iso()
     data["updated_at"] = now_iso()
     data["actor"] = actor or data.get("actor") or "system"
@@ -61,6 +67,11 @@ def update_status(item_id: int, status: str, actor: str) -> dict[str, Any]:
     old = get_item(item_id)
     if not old:
         raise ValueError("记录不存在")
+    # 签发档必须过龄期冲正门闩：影子票/缺凭证/缺回写一律同码拒绝，防假绿
+    if status == "已签发":
+        from services import age_corr
+
+        age_corr.guard_age(str(old.get("age_no") or ""))
     with connect() as conn:
         conn.execute(
             "UPDATE report_issue SET status=?, updated_at=? WHERE id=?",
@@ -72,6 +83,42 @@ def update_status(item_id: int, status: str, actor: str) -> dict[str, Any]:
     if not item:
         raise ValueError("记录不存在")
     return item
+
+
+def correction_read(age_no: str) -> dict[str, Any]:
+    """报告侧读到的“已冲正集合”：只认正式完整冲正；影子/半修一律读空并带拒码。"""
+    from services import age_corr
+
+    vd = age_corr.verdict_for_age(str(age_no or ""))
+    if vd.get("code") == age_corr.CODE_OK and vd.get("formal_voucher"):
+        v = vd["formal_voucher"]
+        return {
+            "age_no": age_no,
+            "formal": True,
+            "days": float(v["new_days"]),
+            "voucher_no": v["voucher_no"],
+            "code": None,
+            "reason": vd.get("reason", ""),
+        }
+    return {
+        "age_no": age_no,
+        "formal": False,
+        "days": None,
+        "voucher_no": None,
+        "code": vd.get("code"),
+        "reason": vd.get("reason", ""),
+    }
+
+
+def sign_report(item_id: int, actor: str) -> dict[str, Any]:
+    """报告签发（真门闩）：龄期键冲正不成立则抛 CorrectionError（同码 409）。"""
+    item = get_item(item_id)
+    if not item:
+        raise ValueError("报告记录不存在")
+    from services import age_corr
+
+    age_corr.guard_age(str(item.get("age_no") or ""))
+    return update_status(item_id, "已签发", actor)
 
 
 def search_keyword(kw: str) -> list[dict[str, Any]]:

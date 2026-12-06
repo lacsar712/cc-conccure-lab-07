@@ -1,5 +1,6 @@
 window.CU = {
   tokenKey: "conccure_token",
+  user: null,
   getToken() { try { return sessionStorage.getItem(this.tokenKey) || ""; } catch (_) { return ""; } },
   setToken(token) {
     try {
@@ -29,6 +30,7 @@ window.CU = {
     let me = null;
     try { me = await this.get("/api/me"); } catch (_) { me = null; }
     if (!me || !me.user) { location.href = "/login"; return; }
+    this.user = me.user;
     const banner = document.getElementById("session-banner");
     if (banner) banner.textContent = me.user.username + " · " + me.user.role + (title ? " · " + title : "");
     if (me.user.role !== "dispatcher") {
@@ -58,10 +60,28 @@ window.CU = {
       `<div class="chip ${c.ok ? "ok" : "warn"}">${c.title}: ${c.ok ? "可继续" : "阻断"}</div> <span class="muted">${c.detail}</span><br/>`
     ).join("");
   },
+  // HTML 转义：所有来自接口/用户输入的文本进 innerHTML 前必须过一遍
+  esc(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  },
+  // 把冲正域错误统一渲染成「[CODE] 中文拒因」，保证四表面同码可见
+  errText(e) {
+    if (!e) return "未知错误";
+    const code = e.code ? "[" + e.code + "] " : "";
+    return code + (e.message || String(e));
+  },
   async get(url) {
     const r = await fetch(url, { credentials: "same-origin", headers: this.headers() });
     if (r.status === 401) { this.setToken(""); location.href = "/login"; throw new Error("未登录"); }
-    return r.json();
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const err = new Error(data.reason || data.error || ("HTTP " + r.status));
+      err.code = data.code || ""; err.status = r.status; err.data = data;
+      throw err;
+    }
+    return data;
   },
   async post(url, body) {
     const r = await fetch(url, {
@@ -70,7 +90,14 @@ window.CU = {
       body: JSON.stringify(body || {})
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+    if (!r.ok) {
+      // 冲正拒绝信封 {error, code, reason}：把稳定拒码挂到 Error 上供页面同码展示
+      const err = new Error(data.reason || data.error || ("HTTP " + r.status));
+      err.code = data.code || "";
+      err.status = r.status;
+      err.data = data;
+      throw err;
+    }
     return data;
   },
   async api(method, url, body) {
@@ -83,8 +110,8 @@ window.CU = {
     if (!el) return;
     if (!rows || !rows.length) { el.innerHTML = "<p class=\"muted\">暂无数据</p>"; return; }
     const keys = prefer && prefer.length ? [...new Set([...prefer, ...Object.keys(rows[0])])] : Object.keys(rows[0]);
-    el.innerHTML = "<table><thead><tr>" + keys.map(k => `<th>${k}</th>`).join("") + "</tr></thead><tbody>" +
-      rows.map(r => "<tr>" + keys.map(k => `<td>${r[k] ?? ""}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
+    el.innerHTML = "<table><thead><tr>" + keys.map(k => `<th>${CU.esc(k)}</th>`).join("") + "</tr></thead><tbody>" +
+      rows.map(r => "<tr>" + keys.map(k => `<td>${CU.esc(r[k] ?? "")}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
   },
   flash(msg, err) {
     const bar = document.getElementById("flash-bar");

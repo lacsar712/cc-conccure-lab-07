@@ -1,0 +1,35 @@
+{
+  "run_tag": "20261206142841-f8cf34",
+  "base_url": "http://127.0.0.1:14200",
+  "age_no": "RACE-20261206142841-f8cf34",
+  "age_id": 2,
+  "voucher_no": "ACV-20261206142841-622f64",
+  "sessions": [
+    {
+      "session": "A",
+      "user": "dispatcher",
+      "token_prefix": "84b08548"
+    },
+    {
+      "session": "B",
+      "user": "dispatcher",
+      "token_prefix": "0d22a4a6"
+    }
+  ],
+  "outcomes": [
+    {
+      "session": "B:dispatcher",
+      "status": 200,
+      "code": "AGE_CORR_OK",
+      "reason": null
+    },
+    {
+      "session": "A:dispatcher",
+      "status": 409,
+      "code": "AGE_CORR_CONTENDED",
+      "reason": "同龄期键 RACE-20261206142841-f8cf34 现行值已被他路改动（请求期望 35.0，实际 28.0），两侧争抢冲正至多一路成功，本路拒绝"
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

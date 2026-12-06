@@ -19,6 +19,25 @@
       <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
     </section>
+
+    <section class="card" id="sign-gate-card">
+      <h2>报告签发门闩 · 冲正同码（防假绿）</h2>
+      <p class="hint-bar">签发只认<strong>正式完整冲正</strong>集合：影子冲正待升正、缺凭证、缺回写一律以同一稳定拒码拒绝（409），报告保持「草稿」；
+        影子升正、三腿齐后，报告改读已冲正集合方可签发。</p>
+      <div class="row" data-write-only style="margin-bottom:10px">
+        <label>报告 ID（report_issue.id）<input id="sign-id" type="number" min="1" placeholder="如 1" /></label>
+        <button type="button" id="btn-sign">签发报告 POST /api/reports/&lt;id&gt;/sign</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <label>龄期键 age_no（报告视角冲正联读）<input id="read-age" type="text" placeholder="如 AGE-OK" /></label>
+        <button type="button" id="btn-corr-read" class="btn-secondary">冲正联读 correction-read</button>
+        <button type="button" id="btn-corr-gate">刷新冲正门闩快照</button>
+      </div>
+      <div id="sign-out" class="result-box hidden"></div>
+      <div id="corr-read-box"></div>
+      <div id="corr-gate-box"></div>
+    </section>
+
     <section class="card">
       <h2>本工序写入</h2>
       <form id="action-form" class="grid-form" data-write-only>

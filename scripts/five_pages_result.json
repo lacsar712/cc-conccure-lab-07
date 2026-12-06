@@ -1,0 +1,364 @@
+{
+  "base_url": "http://127.0.0.1:14200",
+  "tag": "20261206142842-68c424",
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "phase": "登录",
+      "name": "dispatcher 登录获得 token",
+      "ok": true,
+      "detail": "HTTP 200 {'ok': True, 'user': {'username': 'dispatcher', 'role': 'dispatcher'}, 'token': 'ae1bd383bb6a2e0fc806f2ac0ef048b9'}"
+    },
+    {
+      "phase": "登录",
+      "name": "observer 登录获得 token",
+      "ok": true,
+      "detail": "HTTP 200 {'ok': True, 'user': {'username': 'observer', 'role': 'observer'}, 'token': '88c00574a523b78cfbb6d4d770363bdf'}"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "1. GET /ages.html → 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/ages.html 含标题「龄期台账」",
+      "ok": true,
+      "detail": "标题标记未找到"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/ages.html 含冲正/签发接线元素 #btn-alpha",
+      "ok": true,
+      "detail": "缺少元素 btn-alpha"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/ages.html 含冲正/签发接线元素 #shadow-table",
+      "ok": true,
+      "detail": "缺少元素 shadow-table"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/ages.html 含冲正/签发接线元素 #btn-reconcile",
+      "ok": true,
+      "detail": "缺少元素 btn-reconcile"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "2. GET /reports.html → 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/reports.html 含标题「报告签发」",
+      "ok": true,
+      "detail": "标题标记未找到"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/reports.html 含冲正/签发接线元素 #btn-sign",
+      "ok": true,
+      "detail": "缺少元素 btn-sign"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/reports.html 含冲正/签发接线元素 #btn-corr-read",
+      "ok": true,
+      "detail": "缺少元素 btn-corr-read"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/reports.html 含冲正/签发接线元素 #btn-corr-gate",
+      "ok": true,
+      "detail": "缺少元素 btn-corr-gate"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "3. GET /fields.html → 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/fields.html 含标题「同条件养护」",
+      "ok": true,
+      "detail": "标题标记未找到"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "4. GET /grades.html → 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/grades.html 含标题「强度评定」",
+      "ok": true,
+      "detail": "标题标记未找到"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "5. GET /casts.html → 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "五页顺序",
+      "name": "/casts.html 含标题「试块浇筑」",
+      "ok": true,
+      "detail": "标题标记未找到"
+    },
+    {
+      "phase": "静态资产",
+      "name": "GET /static/js/pages/ages.js → 200 且含接线 /api/ages/corrections",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "静态资产",
+      "name": "GET /static/js/pages/reports.js → 200 且含接线 /api/reports/",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "静态资产",
+      "name": "GET /static/js/common.js → 200 且含接线 errText",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/casts CAST-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'cast_no': 'CAST-20261206142842-68c424', 'mix': 'MIX-C30', 'cubes': 3.0, 'status': '已浇筑', 'note': '五页联验浇筑', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:42+08:00', 'updated_at': '2026-12-06T1"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/demolds DEMO-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'demold_no': 'DEMO-20261206142842-68c424', 'cast_no': 'CAST-20261206142842-68c424', 'mark_code': 'MARK-20261206142842-68c424', 'status': '已拆模', 'note': '拆模编号', 'actor': 'dispatcher', 'created_at': '202"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/pools POOL-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'pool_no': 'POOL-20261206142842-68c424', 'demold_no': 'DEMO-20261206142842-68c424', 'pool_c': 20.0, 'status': '已入池', 'note': '标养入池', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:42+08:00', 'u"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/fields FIELD-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'field_no': 'FIELD-20261206142842-68c424', 'pool_no': 'POOL-20261206142842-68c424', 'site_c': 20.0, 'status': '同条件养护中', 'note': '同条件养护', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:42+08:00'"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/breaks BREAK-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'break_no': 'BREAK-20261206142842-68c424', 'field_no': 'FIELD-20261206142842-68c424', 'kn': 820.0, 'status': '已破型', 'note': '抗压破型', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:43+08:00', 'up"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/grades GRAD-20261206142842-68c424",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'grade_no': 'GRAD-20261206142842-68c424', 'break_no': 'BREAK-20261206142842-68c424', 'mpa': 35.2, 'status': '已评定', 'note': '强度评定', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:43+08:00', 'upd"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/ages AGE-20261206142842-68c424（现行 35 + 自动原日边）",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 3, 'age_no': 'AGE-20261206142842-68c424', 'grade_no': 'GRAD-20261206142842-68c424', 'days': 35.0, 'status': '正式', 'note': '五页联验：台账员直改导致班后虚高 35', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:43+0"
+    },
+    {
+      "phase": "主链造数",
+      "name": "POST /api/reports REPO-20261206142842-68c424（草稿 id=2）",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'report_no': 'REPO-20261206142842-68c424', 'age_no': 'AGE-20261206142842-68c424', 'doc_code': 'DOC-20261206142842-68c424', 'status': '草稿', 'note': '五页联验报告（甲路径）', 'actor': 'dispatcher', 'created_at': '2"
+    },
+    {
+      "phase": "甲路径",
+      "name": "正式冲正 200 / AGE_CORR_OK",
+      "ok": true,
+      "detail": "HTTP 200 {'code': 'AGE_CORR_OK', 'correction': {'id': 2, 'voucher_no': 'ACV-20261206142843-f195fa', 'age_no': 'AGE-20261206142842-68c424', 'age_ledger_id': 3, 'old_days': 35.0, 'new_days': 28.0, 'reason': '五页联验甲路径冲正 20261206142842-68c424：班后虚高纠正', 'path': 'ALPHA', 'stat"
+    },
+    {
+      "phase": "甲路径",
+      "name": "三腿之①现行=28",
+      "ok": true,
+      "detail": "age={'id': 3, 'age_no': 'AGE-20261206142842-68c424', 'grade_no': 'GRAD-20261206142842-68c424', 'days': 28.0, 'status': '正式', 'note': '五页联验：台账员直改导致班后虚高 35', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:43+08:00', 'updated_at': '2026-12-06T14:28:43+08:00'}"
+    },
+    {
+      "phase": "甲路径",
+      "name": "三腿之②凭证号回传",
+      "ok": true,
+      "detail": "ACV-20261206142843-f195fa"
+    },
+    {
+      "phase": "甲路径",
+      "name": "三腿之③原日边已回写（状态=已回写，值=28，挂凭证）",
+      "ok": true,
+      "detail": "{\"id\": 2, \"edge_no\": \"EDGE-AGE-20261206142842-68c424-3\", \"age_no\": \"AGE-20261206142842-68c424\", \"age_ledger_id\": 3, \"seq\": 1, \"days\": 35.0, \"current_days\": 28.0, \"correction_no\": \"ACV-20261206142843-f195fa\", \"status\": \"已"
+    },
+    {
+      "phase": "甲路径",
+      "name": "报告 correction-read 读正式集合 formal=true days=28",
+      "ok": true,
+      "detail": "{\"age_no\": \"AGE-20261206142842-68c424\", \"formal\": true, \"days\": 28.0, \"voucher_no\": \"ACV-20261206142843-f195fa\", \"code\": null, \"reason\": \"三腿齐：现行已改、凭证已开、原日边已回写\"}"
+    },
+    {
+      "phase": "甲路径",
+      "name": "报告 2 签发 200 / 已签发",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 2, 'report_no': 'REPO-20261206142842-68c424', 'age_no': 'AGE-20261206142842-68c424', 'doc_code': 'DOC-20261206142842-68c424', 'status': '已签发', 'note': '五页联验报告（甲路径）', 'actor': 'dispatcher', 'created_at': '"
+    },
+    {
+      "phase": "甲路径",
+      "name": "列表中报告状态=已签发",
+      "ok": true,
+      "detail": "{'id': 2, 'report_no': 'REPO-20261206142842-68c424', 'age_no': 'AGE-20261206142842-68c424', 'doc_code': 'DOC-20261206142842-68c424', 'status': '已签发', 'note': '五页联验报告（甲路径）', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:43+08:00', 'updated_at': '2026-12-06T14:28:43+08:00'}"
+    },
+    {
+      "phase": "甲路径",
+      "name": "汇总 by_status.已签发 ≥ 1",
+      "ok": true,
+      "detail": "{'已签发': 1, '草稿': 1}"
+    },
+    {
+      "phase": "甲路径",
+      "name": "gate correction_gate balanced 且 red=0",
+      "ok": true,
+      "detail": "balanced=True red=0"
+    },
+    {
+      "phase": "甲路径",
+      "name": "readiness 含「冲正:AGE-20261206142842-68c424」且 ok",
+      "ok": true,
+      "detail": "未找到对应 readiness 项"
+    },
+    {
+      "phase": "甲路径",
+      "name": "跨表对账 balanced=true",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "phase": "乙路径",
+      "name": "造第二龄期键 AGEB-20261206142842-68c424（现行 35）",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "乙路径",
+      "name": "造报告 REPOB-20261206142842-68c424（草稿 id=3）",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子双写 200 / AGE_CORR_OK，票号+轨号齐备",
+      "ok": true,
+      "detail": "HTTP 200 {'code': 'AGE_CORR_OK', 'shadow': {'id': 1, 'shadow_no': 'SHD-20261206142844-637c52', 'track_no': 'TRK-20261206142844-0f2d8b', 'age_no': 'AGEB-20261206142842-68c424', 'age_ledger_id': 4, 'old_days': 35.0, 'new_days': 28.0, 'reason': '五页联验乙路径影子冲正 20261206142842"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子期间正式 ages 现行零改（仍 35）",
+      "ok": true,
+      "detail": "days=35.0 code=AGE_CORR_SHADOW_PENDING"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子期原日明细表面同拒 409 / SHADOW_PENDING（四表面同码）",
+      "ok": true,
+      "detail": "HTTP 409 code=AGE_CORR_SHADOW_PENDING"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子期间原日边零改（无凭证挂接，状态原边，值仍 35）",
+      "ok": true,
+      "detail": "[{\"id\": 3, \"edge_no\": \"EDGE-AGEB-20261206142842-68c424-4\", \"age_no\": \"AGEB-20261206142842-68c424\", \"age_ledger_id\": 4, \"seq\": 1, \"days\": 35.0, \"current_days\": 35.0, \"correction_no\": null, \"status\": \"原边\", \"note\": \"台账写入自动立"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子未升正：报告读冲正为空 formal=false / SHADOW_PENDING（防假绿）",
+      "ok": true,
+      "detail": "{\"age_no\": \"AGEB-20261206142842-68c424\", \"formal\": false, \"days\": null, \"voucher_no\": null, \"code\": \"AGE_CORR_SHADOW_PENDING\", \"reason\": \"龄期键 AGEB-20261206142842-68c424 仅有旁路影子冲正票 SHD-20261206142844-637c52，尚未升正；正式 ages 与原"
+    },
+    {
+      "phase": "乙路径",
+      "name": "影子期签发报告被拒 409 / AGE_CORR_SHADOW_PENDING",
+      "ok": true,
+      "detail": "HTTP 409 code=AGE_CORR_SHADOW_PENDING {'error': '龄期键 AGEB-20261206142842-68c424 仅有旁路影子冲正票 SHD-20261206142844-637c52，尚未升正；正式 ages 与原日边零改，报告不得按已冲正集合签发', 'code': 'AGE_CORR_SHADOW_PENDING', 'reason': '龄期键 AGEB-202612061428"
+    },
+    {
+      "phase": "乙路径",
+      "name": "通用状态口直改已签发同样被同码拒绝",
+      "ok": true,
+      "detail": "HTTP 409 code=AGE_CORR_SHADOW_PENDING"
+    },
+    {
+      "phase": "乙路径",
+      "name": "被拒后报告保持草稿",
+      "ok": true,
+      "detail": "{'id': 3, 'report_no': 'REPOB-20261206142842-68c424', 'age_no': 'AGEB-20261206142842-68c424', 'doc_code': 'DOCB-20261206142842-68c424', 'status': '草稿', 'note': '', 'actor': 'dispatcher', 'created_at': '2026-12-06T14:28:44+08:00', 'updated_at': '2026-12-06T14:28:44+08:00'}"
+    },
+    {
+      "phase": "乙路径",
+      "name": "gate 对影子键挂红且码为 SHADOW_PENDING（第三红在 cure_gate）",
+      "ok": true,
+      "detail": "red_keys={'AGEB-20261206142842-68c424': 'AGE_CORR_SHADOW_PENDING'}"
+    },
+    {
+      "phase": "乙路径",
+      "name": "升正 200 / AGE_CORR_OK，落 BETA_PROMOTE 正式凭证",
+      "ok": true,
+      "detail": "HTTP 200 {'code': 'AGE_CORR_OK', 'shadow': {'id': 1, 'shadow_no': 'SHD-20261206142844-637c52', 'track_no': 'TRK-20261206142844-0f2d8b', 'age_no': 'AGEB-20261206142842-68c424', 'age_ledger_id': 4, 'old_days': 35.0, 'new_days': 28.0, 'reason': '五页联验乙路径影子冲正 20261206142842"
+    },
+    {
+      "phase": "乙路径",
+      "name": "升正后报告改读已冲正集合 formal=true days=28",
+      "ok": true,
+      "detail": "{\"age_no\": \"AGEB-20261206142842-68c424\", \"formal\": true, \"days\": 28.0, \"voucher_no\": \"ACV-20261206142844-65032f\", \"code\": null, \"reason\": \"三腿齐：现行已改、凭证已开、原日边已回写\"}"
+    },
+    {
+      "phase": "乙路径",
+      "name": "升正后报告签发成功 200 / 已签发",
+      "ok": true,
+      "detail": "HTTP 200 {'item': {'id': 3, 'report_no': 'REPOB-20261206142842-68c424', 'age_no': 'AGEB-20261206142842-68c424', 'doc_code': 'DOCB-20261206142842-68c424', 'status': '已签发', 'note': '', 'actor': 'dispatcher', 'created_at': '2026-12-"
+    },
+    {
+      "phase": "乙路径",
+      "name": "重复升正被拒 409 / AGE_CORR_ALREADY_PROMOTED（正式冲正不增）",
+      "ok": true,
+      "detail": "HTTP 409 code=AGE_CORR_ALREADY_PROMOTED"
+    },
+    {
+      "phase": "乙路径",
+      "name": "终态跨表对账 balanced=true（含双轨与升正凭证）",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "phase": "乙路径",
+      "name": "计数：影子 1 / 账轨 1 / 正式凭证 ≥2（甲1+升正1）/ 归档 ≥2",
+      "ok": true,
+      "detail": "{\"vouchers\": 3, \"day_edges\": 3, \"shadows\": 1, \"tracks\": 1, \"archives\": 3}"
+    },
+    {
+      "phase": "权限",
+      "name": "observer 冲正 → 403 / FORBIDDEN_ROLE",
+      "ok": true,
+      "detail": "HTTP 403 {'error': '只读账号不可写', 'code': 'FORBIDDEN_ROLE'}"
+    },
+    {
+      "phase": "权限",
+      "name": "observer 仍可打开龄期台账页（只读）",
+      "ok": true,
+      "detail": "HTTP 200"
+    }
+  ]
+}

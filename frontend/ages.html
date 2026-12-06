@@ -15,12 +15,59 @@
       <p id="session-banner" class="muted">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash hidden"></div>
+
     <section class="card">
-      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div class="card-head"><h2>在仓数据（台账列表 · 冲正裁决同码）</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <p class="hint-bar">台账员直接改现行而不开冲正凭证、不回写原日边会造成「班后虚高」。每行显示统一拒码：
+        <span class="chip bad code">AGE_CORR_NO_VOUCHER</span> 现行已改而凭证空；
+        <span class="chip bad code">AGE_CORR_NO_DAY_EDGE</span> 凭证已开但缺回写；
+        <span class="chip warn code">AGE_CORR_SHADOW_PENDING</span> 仅影子票待升正。
+        点「冲正」把该行现行值带入工作台作为期望值。</p>
       <div id="data-table"></div>
     </section>
+
+    <section class="card" id="corr-workbench">
+      <h2>龄期冲正工作台</h2>
+      <p class="hint-bar">铁律：甲路径正式冲正必须在<strong>同一个事务</strong>里齐做三腿 —— ①改现行 <code>age_ledger.days</code> ②开冲正凭证 <code>age_correction_voucher</code> ③回写原日边 <code>age_day_edge</code>（虚高旧现行沉只读归档）。
+        缺凭证或缺回写 → 整笔回滚、现行不改、正式冲正不增，拒因写明「缺凭证/缺回写」。<strong>禁止先改现行再补凭证。</strong></p>
+      <form id="corr-form" class="grid-form" data-write-only>
+        <label>龄期键 age_no<input name="age_no" id="corr-age-no" type="text" required placeholder="如 AGE-RACE-01" /></label>
+        <label>现行期望值 expect_days<input name="expect_days" id="corr-expect" type="number" step="any" placeholder="行内现行值；并发争抢乐观锁" /></label>
+        <label>冲正后天数 new_days<input name="new_days" id="corr-new" type="number" step="any" required placeholder="如 28" /></label>
+        <label>冲正事由 reason<input name="reason" id="corr-reason" type="text" required placeholder="如 台账员班后虚高 35→28" /></label>
+        <div class="form-actions" style="grid-column:1/-1">
+          <button type="button" id="btn-alpha">甲路径 · 正式冲正（三腿同事务）</button>
+          <button type="button" id="btn-beta" class="btn-beta">乙路径 · 影子冲正（双写两轨，正式账零改）</button>
+          <button type="button" id="btn-corr-clear" class="btn-secondary">清空</button>
+        </div>
+      </form>
+      <div id="corr-result" class="result-box hidden"></div>
+    </section>
+
     <section class="card">
-      <h2>本工序写入</h2>
+      <div class="card-head"><h2>乙路径 · 旁路影子冲正票（票轨 + 账轨双写）</h2><button type="button" id="btn-shadow-refresh" class="btn-secondary">刷新影子票</button></div>
+      <p class="hint-bar">影子票未升正前，正式 ages 与原日边<strong>零修改</strong>，报告不得把影子冲正当可签数据（防假绿）。对账两轨一致后点「升正」，才复用甲路径三腿落正式账，虚高现行沉只读归档。</p>
+      <div id="shadow-table"></div>
+    </section>
+
+    <section class="card">
+      <h2>四表面联查 · 凭证附页 / 原日明细 / 跨表对账</h2>
+      <div class="row" style="margin-bottom:10px">
+        <label>冲正凭证号 voucher_no<input id="case-voucher" type="text" placeholder="ACV-YYYYMMDDHHMMSS-xxxx" /></label>
+        <button type="button" id="btn-voucher">凭证附页</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <label>龄期键 age_no<input id="edge-age" type="text" placeholder="如 AGE-HALF" /></label>
+        <button type="button" id="btn-edges" class="btn-secondary">原日明细</button>
+        <button type="button" id="btn-vouchers" class="btn-secondary">该键凭证列表</button>
+        <button type="button" id="btn-reconcile">凭证↔原日边跨表对账</button>
+      </div>
+      <div id="recon-box"></div>
+      <pre id="case-out" class="mono"></pre>
+    </section>
+
+    <section class="card">
+      <h2>本工序写入（龄期台账基线 CRUD，写入即自动立原日边）</h2>
       <form id="action-form" class="grid-form" data-write-only>
         <label>age_no<input name="age_no" type="text" required /></label>
         <label>grade_no<input name="grade_no" type="text" required /></label>
@@ -35,7 +82,7 @@
       <pre id="summary-box" class="mono"></pre>
     </section>
     <section class="card">
-      <h2>联读</h2>
+      <h2>联读（gate snapshot）</h2>
       <div class="row">
         <label>引用键<input id="cross-ref" placeholder="批号/引用" /></label>
         <button type="button" id="btn-cross">联读</button>

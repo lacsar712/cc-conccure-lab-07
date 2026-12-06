@@ -32,3 +32,26 @@ body:not(.login-shell){display:grid;grid-template-columns:1fr 240px}
 .drawer a.active,.drawer a:hover{background:rgba(126,182,201,.15);color:var(--accent)}
 .brand{display:block;font-weight:700;color:var(--accent);margin-bottom:12px}
 
+/* ===== conccure-07 · 龄期冲正工作台 ===== */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row > label{flex:1 1 170px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+button.btn-secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button.btn-beta{background:#d08a5a;color:#241509}
+button.btn-mini{padding:3px 9px;font-size:12px;border-radius:6px;margin:2px 4px 2px 0;font-weight:600}
+button.btn-mini:disabled{opacity:.45;cursor:not-allowed}
+.chip.bad{border-color:#e07a6b;color:#e07a6b}
+.chip.neutral{border-color:var(--line);color:var(--muted)}
+.chip.code{font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.corr-reason{display:block;color:var(--muted);font-size:12px;margin-top:2px;max-width:340px}
+.badge-balance{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;margin:6px 0}
+.badge-balance.ok{background:rgba(126,182,201,.18);color:var(--accent);border:1px solid var(--accent)}
+.badge-balance.bad{background:rgba(224,122,107,.18);color:#e07a6b;border:1px solid #e07a6b}
+.result-box{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.result-box.ok{border-left:3px solid var(--accent);padding-left:10px}
+.result-box.err{border-left:3px solid #e07a6b;padding-left:10px}
+.kv-line{font-size:13px;margin:2px 0}
+.kv-line b{color:var(--accent)}
+.mismatch-item{color:#e07a6b;font-size:12px;margin:3px 0}
+.hint-bar{font-size:12px;color:var(--muted);background:#00000022;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+
